@@ -4,6 +4,6 @@ Here you can find extensive information on how to debug, test, build and deploy 
 
 **Table of Contents**
 - [Development](./Development)
-- [Deployment](./Deployment)
+- [Self-Hosting](./Self-Hosting)
 
 When in doubt, check the sidebar.

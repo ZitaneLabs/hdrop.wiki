@@ -1,0 +1,1 @@
+Here you can find information on how to self-host hdrop.

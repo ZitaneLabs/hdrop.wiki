@@ -49,21 +49,43 @@ The backend has a lot of env variables for configuration, but you will typically
 | `CACHE_DIR`              | `/var/cache`                   | Cache storage directory    | No       | `./file_cache` |
 | `SINGLE_FILE_LIMIT_MB`   | `250`                          | File upload limit[^5]      | No       | `100`          |
 
-#### Minimal Configuration Example
+#### Minimal local example
 
 Let's build an absolutely minimal backend configuration, to show how simple it can be.
 
 We're building the following configuration:
 - Server listens on default port (unspecified = `8080`)
+- Use a local Postgres instance (example connection string)
 - Use a `local` storage provider with a capacity of `1 GB`
 - Use an unbounded in-`memory` cache
 - Use the default CORS settings (unspecified = any origin)
 
 ```env
+DATABASE_URL=postgres://testuser:testpass@localhost/hdrop
 STORAGE_PROVIDER=local
-DATABASE_URL=
 LOCAL_STORAGE_DIR=/tmp/cache
 LOCAL_STORAGE_LIMIT_MB=1000
+CACHE_STRATEGY=memory
+```
+
+#### Minimal S3 example
+
+We're building the following configuration:
+- Server listens on default port (unspecified = `8080`)
+- Use a local Postgres instance (example connection string)
+- Use the `S3` storage provider
+- Use an unbounded in-`memory` cache
+- Use the default CORS settings (unspecified = any origin)
+
+```env
+DATABASE_URL=postgres://testuser:testpass@localhost/hdrop
+STORAGE_PROVIDER=s3
+S3_REGION=us-east-1
+S3_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+S3_SECRET_ACCESS_KEY=bPxRfiCYEXAMPLEKEY
+S3_ENDPOINT=s3.us-east-1.amazonaws.com
+S3_PUBLIC_URL=my-hdrop-bucket.example.org
+S3_BUCKET_NAME=hdrop
 CACHE_STRATEGY=memory
 ```
 

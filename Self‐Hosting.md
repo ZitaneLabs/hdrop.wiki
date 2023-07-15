@@ -1,12 +1,5 @@
 Here you can find extensive documentation on how to self-host hdrop.
 
-## Table of Contents
-
-- [General Information](#general-information)
-- [Environment Variables](#environment-variables)
-  - [Environment Variables for Frontend](#environment-variables-frontend)
-  - [Environment Variables for Backend](#environment-variables-backend)
-
 ## General Information
 
 - The frontend and backend can (and should) be deployed separately
@@ -18,7 +11,7 @@ Here you can find extensive documentation on how to self-host hdrop.
 
 hdrop has lots of env variables for configuration purposes. During a typical installation, you will only use a small subset of the available variables, so don't be afraid of the huge number of available options!
 
-### Environment Variables (Frontend)
+### Frontend
 
 | Name                            | Example Value           | Description                             |
 | ------------------------------- | ----------------------- | --------------------------------------- |
@@ -32,15 +25,15 @@ hdrop has lots of env variables for configuration purposes. During a typical ins
 ⚠️ Required: `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_WEB_BASE_URL`, `NEXT_PUBLIC_API_BASE_URL`  
 Everything else is fully optional and already comes with safe and secure defaults.
 
-### Environment Variables (Backend)
+### Backend
 
 The backend has a lot of env variables for configuration, but you will typically only use a few of them.
 
 | Name                     | Example                        | Description                | Required | Default        |
 | ------------------------ | ------------------------------ | -------------------------- | -------- | -------------- |
 | `PORT`                   | `2000`                         | Listener port              | No       | `8080`         |
-| `DATABASE_URL`           | `postgres://user:pass@host/db` | Postgres Connection String | No       | -              |
-| `STORAGE_PROVIDER`       | `s3` / `local`                 | Storage provider           | No       | -              |
+| `DATABASE_URL`           | `postgres://user:pass@host/db` | Postgres Connection String | Yes      | -              |
+| `STORAGE_PROVIDER`       | `s3` / `local`                 | Storage provider           | Yes      | -              |
 | `S3_REGION`              | `example-region-1`             | S3 region                  | No       | -              |
 | `S3_ENDPOINT`            | `https://foo.s3.example.org`   | S3 endpoint                | No       | -              |
 | `S3_ACCESS_KEY_ID`       | `AKIAIOSFODNN7EXAMPLE`         | S3 Access Key ID           | No       | -              |
@@ -56,20 +49,60 @@ The backend has a lot of env variables for configuration, but you will typically
 | `CACHE_DIR`              | `/var/cache`                   | Cache storage directory    | No       | `./file_cache` |
 | `SINGLE_FILE_LIMIT_MB`   | `250`                          | File upload limit[^5]      | No       | `100`          |
 
-#### Minimal Configuration
+#### Minimal Configuration Example
 
 Let's build an absolutely minimal backend configuration, to show how simple it can be.
 
 We're building the following configuration:
-- Server listens on port `8000`e 
+- Server listens on default port (unspecified = `8080`)
 - Use a `local` storage provider with a capacity of `1 GB`
 - Use an unbounded in-`memory` cache
 - Use the default CORS settings (unspecified = any origin)
 
 ```env
-PORT=8000
 STORAGE_PROVIDER=local
+DATABASE_URL=
 LOCAL_STORAGE_DIR=/tmp/cache
 LOCAL_STORAGE_LIMIT_MB=1000
 CACHE_STRATEGY=memory
 ```
+
+## Deploying to Baremetal
+> This section is a work-in-progress.
+
+## Deploying to the Cloud
+
+### Frontend
+
+The frontend is written in Next.js and generally super simple to deploy.
+Any modern cloud hosting provider will do, but we also support Docker.
+
+#### Vercel
+
+1. Fork the repo
+2. Create a new Vercel project and link it to your fork
+3. Set the root directory to `hdrop-web-next`
+4. Configure the relevant environment variables
+5. Deploy and enjoy!
+
+#### Other Providers
+
+Deploying to other providers should be similarly simple. Just be sure to configure the environment variables listed above.
+
+### Backend
+
+#### Generic (Docker)
+
+**Prerequisites**
+
+- Postgres database
+- S3-compatible object store or available disks<br>
+  Examples of compatible providers include:
+  - Amazon S3
+  - Cloudflare R2
+  - Backblaze B2
+
+We provide a preconfigured `Dockerfile` with pm2. Simply deploy the `Dockerfile` in `hdrop-server` to your server. As always, be sure to configure the environment variables as needed!
+
+#### DigitalOcean
+> This section is a work-in-progress...

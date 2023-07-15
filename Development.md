@@ -44,7 +44,7 @@ You can spin up the full stack by running:
 > ℹ️ In our experience the live-reload freezes from time to time.  
 > If this happens, just restart the stack: `docker compose down && docker compose up --build`
 
-### Using the `start_api` script with Docker
+### Using the `start_api` script
 
 We provide a hybrid solution to run the server locally and everything else in Docker. This enables faster debugging in cases where you have to restart the server many times and observe changes quickly.
 

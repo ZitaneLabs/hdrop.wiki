@@ -60,7 +60,7 @@ The script does the following:
 - Configure environment variables that are compatible with the Docker stack
 - Run the Rust server in release mode
 
-### Running everything on bare-metal
+### Running on bare-metal
 
 We don't recommend this, since it's not at all easy to set up.
 

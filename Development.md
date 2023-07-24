@@ -18,6 +18,22 @@ We use the `yarn` package manager (https://yarnpkg.com/getting-started/install).
 
 We heavily use Docker (https://www.docker.com) for testing everything locally.
 
+## Prerequisites
+
+- PostgresQL development binaries and headers
+
+### Linux
+
+On Debian, Ubuntu: `sudo apt install libpq-dev`.  
+On Fedora, RHEL: `sudo dnf install libpq-devel`.
+
+### macOS
+
+Install using brew: `brew install libpq`.
+
+If you get errors, you might have to also run `brew link --force libpq`.  
+If you still get errors, run `cargo clean` and `cargo build` again.
+
 ## Running hdrop locally
 
 There are multiple ways of running hdrop locally:

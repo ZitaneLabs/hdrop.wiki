@@ -2,7 +2,7 @@ Here you can find extensive documentation on how to self-host hdrop.
 
 ## General Information
 
-- The frontend and backend can (and should) be deployed separately
+- The frontend and backend can be deployed separately
   - There is nothing stopping you from deploying both on the same server though
 - Hdrop uses environment variables for configuration (both frontend and backend)
 - Hdrop comes with sane and secure defaults, so you won't have to touch most env variables
@@ -42,12 +42,12 @@ The backend has a lot of env variables for configuration, but you will typically
 | `S3_BUCKET_NAME`         | `hdrop`                        | S3 Bucket Name             | No       | -              |
 | `LOCAL_STORAGE_DIR`      | `/var/hdrop-storage`           | Local storage path         | No       | `./files`      |
 | `LOCAL_STORAGE_LIMIT_MB` | `250`                          | Local storage limit in MB  | No       | -              |
+| `SINGLE_FILE_LIMIT_MB`   | `250`                          | File upload limit[^5]      | No       | `100`          |
 | `CORS_ORIGIN`            | `*` / `example.com,foo.bar`    | Allowed CORS origins       | No       | `*`            |
 | `CACHE_STRATEGY`         | `memory` / `disk` / `hybrid`   | Cache strategy             | No       | `memory`       |
 | `CACHE_MEMORY_LIMIT_MB`  | `250`                          | Cache memory limit in MB   | No       | -              |
 | `CACHE_DISK_LIMIT_MB`    | `250`                          | Cache disk limit in MB     | No       | -              |
 | `CACHE_DIR`              | `/var/cache`                   | Cache storage directory    | No       | `./file_cache` |
-| `SINGLE_FILE_LIMIT_MB`   | `250`                          | File upload limit[^5]      | No       | `100`          |
 
 #### Minimal local example
 

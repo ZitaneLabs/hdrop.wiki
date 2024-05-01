@@ -31,7 +31,8 @@ The backend has a lot of env variables for configuration, but you will typically
 
 | Name                     | Example                        | Description                | Required | Default        |
 | ------------------------ | ------------------------------ | -------------------------- | -------- | -------------- |
-| `PORT`                   | `2000`                         | Listener port              | No       | `8080`         |
+| `HDROP_PORT`             | `2000`                         | Hdrop Listener port        | No       | `8080`         |
+| `PROMETHEUS_PORT`        | `4000`                         | Prometheus port            | No       | `3001`         |
 | `DATABASE_URL`           | `postgres://user:pass@host/db` | Postgres Connection String | Yes      | -              |
 | `STORAGE_PROVIDER`       | `s3` / `local`                 | Storage provider           | Yes      | -              |
 | `S3_REGION`              | `example-region-1`             | S3 region                  | No       | -              |

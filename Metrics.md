@@ -1,20 +1,7 @@
-As part of hdrop, we provide extensive metrics to monitor your instance.
+Prometheus scrapes the API at `http://api:3001/metrics` inside the Compose network. The production stack keeps both the exporter and Prometheus internal. From the production checkout, run this to inspect the exporter.
 
-**All metrics are privacy-friendly, we don't collect user-data.**
+```sh
+docker compose exec -T api wget -qO- http://127.0.0.1:3001/metrics
+```
 
-## Prometheus
-
-Metrics are exposed on port `3001` through the `/metrics` endpoint.
-
-| Metric                           | Type        | Description                                              |
-| -------------------------------- | ----------- | -------------------------------------------------------- |
-| `database_file_count`            | `Gauge`     | Number of files currently stored in the database         |
-| `cache_total_capacity_bytes`     | `Gauge`     | Capacity in bytes currently set for the cache            |
-| `cache_used_capacity_bytes`      | `Gauge`     | Number of bytes currently stored in the cache            |
-| `used_storage_bytes`             | `Gauge`     | Total number of bytes stored in storage                  |
-| `http_requests_duration_seconds` | `Histogram` | Duration histogram of http responses                     |
-| `http_requests_total`            | `Counter`   | Total http requests (resets on restart)                  |
-| `network_octets_received`        | `Gauge`     | Amount of network bytes received on interface            |
-| `network_octets_transmitted`     | `Gauge`     | Amount of network bytes transmitted                      |
-| `avg_cpu_usage`                  | `Gauge`     | Whole system: Average CPU usage across all cores (0-100) |
-| `ram_usage_bytes`                | `Gauge`     | Whole system: Amount of bytes currently stored in RAM    |
+The development stack exposes the Prometheus UI at `http://localhost:9090`. See the [metrics reference](https://github.com/ZitaneLabs/hdrop/blob/development/docs/metrics.md) for metric names and the [scrape configuration](https://github.com/ZitaneLabs/hdrop/blob/development/prometheus/prometheus.yml) for the intervals and targets.
